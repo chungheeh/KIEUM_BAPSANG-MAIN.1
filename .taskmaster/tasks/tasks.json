@@ -4,13 +4,50 @@
       {
         "id": 1,
         "title": "Analyze Existing Codebase with Context7",
-        "description": "Perform a thorough analysis of the current 키움밥상 app codebase using Context7 to identify integration points for 키즈 모드.",
-        "details": "Use Context7 to map out existing components, state management, and API usage. Document areas requiring modification or extension for 키즈 모드. Focus on mode switching, user profile, and nutrition tracking.",
-        "testStrategy": "Validate analysis by reviewing Context7 output and cross-checking with PRD requirements. Ensure all integration points are identified.",
-        "priority": "high",
+        "description": "Analysis of the current 키움밥상 app codebase using Context7 is complete. The analysis identified integration points for 키즈 모드, mapped the directory structure, components, state management, and API usage, and documented areas requiring modification or extension for 키즈 모드. Special focus was given to mode switching, user profile, nutrition tracking, and prioritization of integration points.",
+        "status": "done",
         "dependencies": [],
-        "status": "pending",
-        "subtasks": []
+        "priority": "high",
+        "details": "The codebase is organized under frontend/src/ with clear separation for 일반 모드 and 키즈 모드 (pages/kids/), features, components (including a placeholder for kids-specific components), contexts (ModeContext), Zustand stores, API clients, and custom hooks. Key components and pages for both modes have been mapped. ModeContext provides persistent mode switching with localStorage and body class management. Zustand stores manage authentication and meal state (mocked). API endpoints for meals, nutrition, OCR, and user management are defined and mapped. Integration points for 키즈 모드 are prioritized: immediate needs include a kids meal add page with OCR/manual input, nutrition logic linked to tree growth, a kids-specific layout, and automatic routing based on mode. Medium and low priority features are also listed. Existing components requiring modification or extension are identified (AddMealModal, DashboardPage, Settings). The tech stack includes React 19, TypeScript/JSX, TailwindCSS, React Router v6, Zustand, React Query, Google OAuth, Framer Motion, and FastAPI backend.",
+        "testStrategy": "Review the Context7 output and cross-check with the PRD and the detailed integration point list. Confirm that all required integration and extension points for 키즈 모드 are documented, including directory structure, component mapping, state management, API usage, and prioritized integration tasks. Validate that all areas requiring modification or extension are clearly identified.",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Document Directory Structure and Component Mapping",
+            "description": "Summarize the frontend/src directory structure, highlighting separation of 일반 모드 and 키즈 모드, features, components, contexts, stores, API, and hooks. Map all major pages and components for both modes.",
+            "dependencies": [],
+            "details": "Include a tree diagram of the directory structure and a list of all key components/pages, specifying which are implemented for 일반 모드 and which for 키즈 모드.",
+            "status": "done",
+            "testStrategy": "Verify that the directory structure and component mapping match the current codebase and Context7 analysis."
+          },
+          {
+            "id": 2,
+            "title": "Map State Management and API Usage",
+            "description": "Detail the usage of ModeContext, Zustand stores, and API endpoints relevant to 키즈 모드 integration.",
+            "dependencies": [],
+            "details": "Document ModeContext features (persistence, mode switching, body class management), Zustand stores (auth, meals), and all relevant API endpoints (meals, nutrition, OCR, user).",
+            "status": "done",
+            "testStrategy": "Cross-check documentation with codebase and Context7 output for accuracy and completeness."
+          },
+          {
+            "id": 3,
+            "title": "Identify and Prioritize Integration Points for 키즈 모드",
+            "description": "List and prioritize all integration and extension points for 키즈 모드, including immediate, core, and additional features.",
+            "dependencies": [],
+            "details": "Immediate: kids meal add page with OCR/manual input, nutrition logic linked to tree growth, kids-specific layout, automatic routing. Core: badge/animal collection, streak logic, growth page, backend user fields. Additional: KakaoMap, tutorial, parent dashboard.",
+            "status": "done",
+            "testStrategy": "Ensure all integration points are prioritized and mapped to codebase locations."
+          },
+          {
+            "id": 4,
+            "title": "Document Required Modifications to Existing Components",
+            "description": "List all existing components that require modification or extension for 키즈 모드 integration.",
+            "dependencies": [],
+            "details": "AddMealModal (API integration), DashboardPage (API data), Settings (auth/protection on mode switch).",
+            "status": "done",
+            "testStrategy": "Confirm that all required modifications are documented and match the analysis findings."
+          }
+        ]
       },
       {
         "id": 2,
@@ -604,7 +641,7 @@
         ]
       },
       {
-        "id": "20",
+        "id": 20,
         "title": "Testing, Optimization, and Desktop Packaging",
         "description": "Conduct comprehensive testing (unit, E2E, integration, performance), optimize for performance, and package the app for web deployment with CI/CD and documentation.",
         "status": "pending",
@@ -619,7 +656,7 @@
     ],
     "metadata": {
       "created": "2025-10-30T15:23:11.264Z",
-      "updated": "2025-10-30T17:19:26.557Z",
+      "updated": "2025-10-30T17:48:23.478Z",
       "description": "Tasks for master context"
     }
   }
