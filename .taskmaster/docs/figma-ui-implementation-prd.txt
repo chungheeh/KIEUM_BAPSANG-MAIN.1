@@ -1,0 +1,482 @@
+# 키움밥상 Figma UI/UX 통합 구현 PRD
+
+---
+
+## Overview
+
+기존 키움밥상 웹 앱에 Figma에서 설계된 새로운 UI/UX 디자인을 통합하는 프로젝트입니다.
+shadcn/ui 컴포넌트 기반의 현대적인 디자인 시스템과 키즈 모드를 포함한 완전히 새로운 사용자 경험을 제공합니다.
+
+**핵심 목표:**
+- Figma 디자인 파일 완전 통합
+- 일반 모드와 키즈 모드 통합 구현
+- 데스크탑 앱으로 패키징
+
+---
+
+## 제공된 Figma 디자인 구성요소
+
+### 페이지 (8개)
+1. **WelcomePage.tsx** - 랜딩/환영 페이지
+2. **LoginPage.tsx** - 로그인 페이지
+3. **SignUpPage.tsx** - 회원가입 페이지
+4. **AdditionalInfoPage.tsx** - 추가 정보 입력 페이지
+5. **HomePage.tsx** - 메인 홈 대시보드
+6. **GrowthPage.tsx** - 성장 기록 페이지 (차트, BMI, 마일스톤)
+7. **StorePage.tsx** - 가맹점 지도 페이지
+8. **ProfilePage.tsx** - 사용자 프로필 페이지
+
+### 주요 컴포넌트 (15개)
+1. **ChildHeader.tsx** - 키즈 모드 헤더 (모드 전환 토글 포함)
+2. **Header.tsx** - 일반 모드 헤더
+3. **TodayMealSummary.tsx** - 오늘의 식사 요약
+4. **AddMealButton.tsx** - 식사 추가 버튼
+5. **RecentMeals.tsx** - 최근 식사 목록
+6. **AchievementSection.tsx** - 배지/성취 섹션
+7. **AchievementBanner.tsx** - 성취 배너
+8. **NutritionProgress.tsx** - 영양소 진행 상황
+9. **WeeklyGoal.tsx** - 주간 목표
+10. **CameraModal.tsx** - 카메라 촬영 모달
+11. **ManualInputModal.tsx** - 수동 입력 모달
+12. **KakaoMap.tsx** - 카카오맵 연동 컴포넌트
+13. **BMICard.tsx** - BMI 카드
+14. **LearningCard.tsx** - 학습 카드
+15. **QuickActions.tsx** - 빠른 작업 버튼
+
+### 디자인 시스템
+- **globals 2.css** - CSS 변수 기반 디자인 토큰
+  - 라이트/다크 모드 지원
+  - oklch 색상 시스템
+  - 타이포그래피 스케일
+  - 반응형 레이아웃
+
+### UI 라이브러리
+- **shadcn/ui 컴포넌트** (50개+)
+  - Button, Card, Badge, Input, Label
+  - Dialog, AlertDialog, Sheet, Drawer
+  - Chart 컴포넌트 (recharts 기반)
+  - Avatar, Progress, Switch 등
+
+---
+
+## 개발 로드맵
+
+### Phase 1: 초기 환경 구축 (1주)
+
+**목표**: Figma 디자인 파일을 프로젝트에 통합하고 개발 환경을 설정
+
+**1.1 프로젝트 구조 재구성**
+- frontend/src 디렉토리 구조 정리
+- 기존 파일 백업 (기존 코드 보존)
+- Figma 파일 복사 및 정리
+
+**1.2 디자인 시스템 통합**
+- globals 2.css를 프로젝트에 통합
+- tailwind.config 업데이트 (CSS 변수 연동)
+- 폰트 설정 (기본 시스템 폰트)
+
+**1.3 shadcn/ui 컴포넌트 설치**
+- shadcn/ui CLI 설정
+- 필요한 모든 컴포넌트 설치
+- components/ui 디렉토리 구성
+
+**1.4 라우팅 설정**
+- React Router v7 설정
+- 페이지 라우트 정의
+- 레이아웃 래퍼 구현
+
+**1.5 상태 관리 구조**
+- ModeContext 생성 (일반/키즈 모드 전환)
+- AuthContext 생성 (인증 상태)
+- localStorage 영속화
+
+**1.6 개발 도구 설정**
+- ESLint, Prettier 설정
+- TypeScript 설정 검증
+- 개발 서버 실행 확인
+
+**1.7 데스크탑 앱 기초 설정**
+- Electron 또는 Tauri 선택 및 초기 설정
+- 빌드 스크립트 작성
+- 개발 모드 확인
+
+---
+
+### Phase 2: UI/UX 구현 (3주)
+
+**목표**: Figma 디자인의 모든 페이지와 컴포넌트를 완전히 구현
+
+**2.1 인증 플로우 구현 (3일)**
+- WelcomePage 통합 및 스타일링 조정
+- LoginPage 통합 (Google OAuth 연동)
+- SignUpPage 통합
+- AdditionalInfoPage 통합
+- 인증 플로우 테스트
+
+**2.2 메인 홈페이지 구현 (4일)**
+- HomePage 레이아웃 구현
+- TodayMealSummary 컴포넌트 통합
+- AddMealButton 기능 구현
+- RecentMeals 목록 구현
+- AchievementSection 배치
+- QuickActions 버튼 구현
+
+**2.3 성장 기록 페이지 구현 (4일)**
+- GrowthPage 레이아웃
+- 키/몸무게/BMI 카드 구현
+- 성장 차트 구현 (recharts)
+  - 키 성장 그래프 (AreaChart)
+  - 체중 변화 그래프 (AreaChart)
+  - BMI 추이 그래프 (LineChart)
+- 성장 마일스톤 섹션
+- 측정 기록 다이얼로그
+- 건강 팁 섹션
+
+**2.4 가맹점 지도 페이지 구현 (3일)**
+- StorePage 레이아웃
+- KakaoMap 컴포넌트 통합
+- 가맹점 마커 표시
+- 필터 기능 (식당/편의점)
+- 즐겨찾기 기능
+- 상세 정보 모달
+
+**2.5 프로필 페이지 구현 (3일)**
+- ProfilePage 레이아웃
+- 사용자 정보 표시
+- 설정 옵션
+- 로그아웃 기능
+- 프로필 편집 기능
+
+**2.6 공통 컴포넌트 통합 (2일)**
+- ChildHeader 통합 (모드 전환 토글)
+- Header 통합
+- NutritionProgress 컴포넌트
+- WeeklyGoal 컴포넌트
+- BMICard 컴포넌트
+- LearningCard 컴포넌트
+
+**2.7 반응형 디자인 적용 (2일)**
+- 모바일 레이아웃 최적화
+- 태블릿 레이아웃 조정
+- 데스크탑 레이아웃 최적화
+- 네비게이션 바 반응형 처리
+
+---
+
+### Phase 3: 내부 기능 구현 (2주)
+
+**목표**: 백엔드 API 연동 및 핵심 기능 구현
+
+**3.1 모드 전환 시스템 (2일)**
+- ModeContext 완성
+- 모드 전환 토글 기능
+- localStorage 영속화
+- 모드별 UI/언어 자동 조정
+- 모드 전환 애니메이션
+
+**3.2 식사 기록 기능 (4일)**
+- CameraModal 구현
+  - 카메라 접근 권한
+  - 사진 촬영 기능
+  - 이미지 미리보기
+- OCR 연동
+  - Clova OCR API 통합
+  - 영양성분표 인식
+  - 결과 파싱
+- ManualInputModal 구현
+  - 수동 영양소 입력
+  - 유효성 검사
+- 식사 시간 선택
+- 기분 이모지 선택
+- 식사 데이터 저장
+
+**3.3 영양소 계산 및 시각화 (3일)**
+- 일일 영양소 집계
+- 권장량 대비 비율 계산
+- NutritionProgress 데이터 연동
+- 5가지 영양소 나무 시각화
+- 애니메이션 효과 (Framer Motion)
+
+**3.4 배지 및 성취 시스템 (3일)**
+- 배지 획득 로직
+- 배지 컬렉션 UI
+- 레벨 시스템
+- 동물 친구 해금
+- 연속 기록 추적 (스트릭)
+- 성취 알림
+
+**3.5 성장 기록 기능 (2일)**
+- 키/몸무게 입력 API 연동
+- 성장 데이터 조회
+- 차트 데이터 변환
+- BMI 자동 계산
+- 성장 마일스톤 로직
+
+**3.6 지도 및 가맹점 기능 (2일)**
+- 카카오맵 API 연동
+- 가맹점 데이터 로드
+- 위치 기반 검색
+- 즐겨찾기 저장/불러오기
+- 경로 안내 연동
+
+---
+
+### Phase 4: 테스트 (1주)
+
+**목표**: 품질 보증 및 버그 수정
+
+**4.1 단위 테스트 (2일)**
+- 주요 컴포넌트 테스트
+- 유틸리티 함수 테스트
+- Context 테스트
+- 커버리지 80% 이상
+
+**4.2 E2E 테스트 (Playwright) (3일)**
+- 인증 플로우 테스트
+- 식사 기록 플로우 테스트
+- 모드 전환 테스트
+- 네비게이션 테스트
+- 폼 입력 테스트
+
+**4.3 통합 테스트 (1일)**
+- API 연동 테스트
+- 상태 관리 테스트
+- 데이터 흐름 검증
+
+**4.4 성능 테스트 (1일)**
+- Lighthouse 점수 측정 (목표 90+)
+- 페이지 로드 시간 (<2초)
+- 이미지 최적화
+- 번들 사이즈 최적화
+
+---
+
+### Phase 5: 데스크탑 앱 빌드 (1주)
+
+**목표**: 멀티 플랫폼 데스크탑 앱 패키징
+
+**5.1 Electron/Tauri 설정 완료 (2일)**
+- 메인 프로세스 설정
+- 렌더러 프로세스 통합
+- IPC 통신 설정
+- 시스템 트레이 아이콘
+
+**5.2 플랫폼별 빌드 (2일)**
+- Windows 빌드 (.exe)
+- macOS 빌드 (.dmg, .app)
+- Linux 빌드 (.AppImage, .deb)
+- 코드 사이닝
+
+**5.3 자동 업데이트 설정 (1일)**
+- 업데이트 서버 설정
+- 버전 체크 로직
+- 자동 다운로드 및 설치
+
+**5.4 배포 준비 (2일)**
+- 설치 프로그램 테스트
+- 배포 문서 작성
+- 사용자 가이드 작성
+
+---
+
+## 기술 스택
+
+### 프론트엔드
+- **React 19** + TypeScript
+- **TailwindCSS** (디자인 시스템)
+- **shadcn/ui** (UI 컴포넌트)
+- **Framer Motion** (애니메이션)
+- **React Router v7** (라우팅)
+- **Recharts** (차트)
+- **React Query** (@tanstack/react-query)
+- **Zustand** (상태 관리 보조)
+
+### 데스크탑 앱
+- **Electron** 또는 **Tauri** (선택)
+- **electron-builder** 또는 **tauri-cli** (빌드)
+
+### 개발 도구
+- **Vite** (빌드 도구)
+- **Playwright** (E2E 테스트)
+- **Vitest** (단위 테스트)
+- **ESLint** + **Prettier** (코드 품질)
+
+### API 연동
+- 기존 키움밥상 백엔드 API
+- Naver Clova OCR API
+- Kakao Map API
+- Google OAuth
+
+---
+
+## 프로젝트 구조
+
+```
+frontend/
+├── src/
+│   ├── components/
+│   │   ├── ui/           # shadcn/ui 컴포넌트 (50개+)
+│   │   ├── ChildHeader.tsx
+│   │   ├── Header.tsx
+│   │   ├── TodayMealSummary.tsx
+│   │   ├── AddMealButton.tsx
+│   │   ├── RecentMeals.tsx
+│   │   ├── AchievementSection.tsx
+│   │   ├── AchievementBanner.tsx
+│   │   ├── NutritionProgress.tsx
+│   │   ├── WeeklyGoal.tsx
+│   │   ├── CameraModal.tsx
+│   │   ├── ManualInputModal.tsx
+│   │   ├── KakaoMap.tsx
+│   │   ├── BMICard.tsx
+│   │   ├── LearningCard.tsx
+│   │   └── QuickActions.tsx
+│   ├── pages/
+│   │   ├── WelcomePage.tsx
+│   │   ├── LoginPage.tsx
+│   │   ├── SignUpPage.tsx
+│   │   ├── AdditionalInfoPage.tsx
+│   │   ├── HomePage.tsx
+│   │   ├── GrowthPage.tsx
+│   │   ├── StorePage.tsx
+│   │   └── ProfilePage.tsx
+│   ├── contexts/
+│   │   ├── ModeContext.tsx
+│   │   └── AuthContext.tsx
+│   ├── hooks/
+│   │   ├── useMode.ts
+│   │   ├── useAuth.ts
+│   │   └── useMeals.ts
+│   ├── lib/
+│   │   ├── api.ts
+│   │   ├── utils.ts
+│   │   └── store.ts
+│   ├── tests/
+│   │   ├── unit/
+│   │   └── e2e/
+│   ├── App.tsx
+│   ├── main.tsx
+│   └── globals.css
+├── electron/           # Electron 설정 (선택)
+│   ├── main.js
+│   └── preload.js
+├── src-tauri/         # Tauri 설정 (선택)
+│   └── src/
+│       └── main.rs
+└── package.json
+```
+
+---
+
+## 의존성 체인
+
+```
+Phase 1 (환경 구축)
+  ↓
+Phase 2 (UI/UX 구현)
+  ├─ 인증 플로우
+  ├─ 홈페이지
+  ├─ 성장 기록
+  ├─ 가맹점 지도
+  ├─ 프로필
+  └─ 공통 컴포넌트
+  ↓
+Phase 3 (내부 기능)
+  ├─ 모드 전환
+  ├─ 식사 기록
+  ├─ 영양소 계산
+  ├─ 배지 시스템
+  ├─ 성장 기록 연동
+  └─ 지도 연동
+  ↓
+Phase 4 (테스트)
+  ├─ 단위 테스트
+  ├─ E2E 테스트
+  ├─ 통합 테스트
+  └─ 성능 테스트
+  ↓
+Phase 5 (데스크탑 앱 빌드)
+  ├─ Electron/Tauri 설정
+  ├─ 플랫폼별 빌드
+  ├─ 자동 업데이트
+  └─ 배포 준비
+```
+
+---
+
+## 성능 목표
+
+- **페이지 로드 시간**: <2초
+- **First Contentful Paint**: <1초
+- **Time to Interactive**: <3초
+- **Lighthouse 점수**: 90+
+- **번들 사이즈**: <500KB (gzipped)
+- **이미지**: WebP 포맷, <100KB
+- **E2E 테스트 커버리지**: 80%+
+
+---
+
+## 리스크 및 완화 전략
+
+### 기술적 리스크
+1. **Figma 컴포넌트와 기존 코드 충돌 (70%)**
+   - 완화: 기존 코드 백업, 단계적 마이그레이션
+
+2. **데스크탑 앱 빌드 복잡도 (60%)**
+   - 완화: Electron 우선 선택 (성숙한 생태계), Tauri는 대안
+
+3. **성능 저하 (50%)**
+   - 완화: 코드 스플리팅, 이미지 최적화, 레이지 로딩
+
+4. **API 호환성 (40%)**
+   - 완화: 기존 API 재사용, 필요 시 어댑터 레이어
+
+### MVP 우선순위
+- **Must Have**: Phase 1-3 (환경 구축, UI/UX, 핵심 기능)
+- **Nice to Have**: 배지 시스템 일부, 애니메이션
+- **Later**: 고급 분석, 보호자 대시보드
+
+---
+
+## 체크리스트
+
+### Phase 1 완료 조건
+- [ ] Figma 파일 모두 복사 완료
+- [ ] globals.css 통합 완료
+- [ ] shadcn/ui 컴포넌트 50개 설치 완료
+- [ ] 라우팅 정상 작동
+- [ ] ModeContext 구현 완료
+- [ ] 개발 서버 실행 확인
+
+### Phase 2 완료 조건
+- [ ] 8개 페이지 모두 구현 완료
+- [ ] 15개 컴포넌트 모두 통합 완료
+- [ ] 반응형 디자인 적용 완료
+- [ ] 네비게이션 정상 작동
+
+### Phase 3 완료 조건
+- [ ] 모드 전환 정상 작동
+- [ ] 식사 기록 플로우 완료
+- [ ] 영양소 계산 및 시각화 완료
+- [ ] 배지 시스템 구현 완료
+- [ ] 성장 기록 연동 완료
+- [ ] 지도 연동 완료
+
+### Phase 4 완료 조건
+- [ ] 단위 테스트 커버리지 80%+
+- [ ] E2E 테스트 핵심 플로우 커버
+- [ ] Lighthouse 점수 90+
+- [ ] 성능 목표 달성
+
+### Phase 5 완료 조건
+- [ ] Windows 빌드 성공
+- [ ] macOS 빌드 성공
+- [ ] Linux 빌드 성공
+- [ ] 설치 프로그램 테스트 완료
+- [ ] 배포 문서 작성 완료
+
+---
+
+**문서 버전**: v1.0
+**최종 수정**: 2025-10-31
+**작성자**: Growing Table Team

@@ -23,7 +23,67 @@
           1
         ],
         "status": "pending",
-        "subtasks": []
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Implement ModeContext with React Context API",
+            "description": "Create a ModeContext to manage and provide the current mode (General or Kids) throughout the app.",
+            "dependencies": [],
+            "details": "Define a ModeContext using React.createContext. Implement a provider component that holds mode state and exposes functions to toggle modes. Ensure the context value includes both the current mode and a toggle function. Wrap the app with this provider in the root component.",
+            "status": "pending",
+            "testStrategy": "Write unit tests to verify context value updates and correct propagation to consumers."
+          },
+          {
+            "id": 2,
+            "title": "Develop Settings Page Toggle UI for Mode Switching",
+            "description": "Add a toggle switch to the settings page to allow users to switch between General and Kids modes.",
+            "dependencies": [
+              1
+            ],
+            "details": "Design and implement a toggle UI component in the settings page. Connect the toggle to ModeContext so that toggling updates the mode state. Ensure accessibility and clear labeling for both modes.",
+            "status": "pending",
+            "testStrategy": "Test toggle interaction manually and with unit tests to confirm mode changes are triggered."
+          },
+          {
+            "id": 3,
+            "title": "Implement UI/UX and Language Update Logic on Mode Change",
+            "description": "Update UI components and language resources automatically when the mode changes.",
+            "dependencies": [
+              1,
+              2
+            ],
+            "details": "Subscribe to ModeContext in relevant components. On mode change, update UI styles, layouts, and load appropriate language resources. Ensure seamless transitions and correct text for each mode.",
+            "status": "pending",
+            "testStrategy": "E2E test mode switching to verify UI and language update correctly. Check for regressions in both modes."
+          },
+          {
+            "id": 4,
+            "title": "Update Routing Logic to Respond to Mode Changes",
+            "description": "Modify routing so that navigation and accessible pages reflect the current mode.",
+            "dependencies": [
+              1,
+              2,
+              3
+            ],
+            "details": "Integrate ModeContext with React Router. On mode switch, redirect users to the appropriate dashboard or landing page. Restrict access to mode-specific routes as needed.",
+            "status": "pending",
+            "testStrategy": "E2E test all routing scenarios, including redirects and protected routes for each mode."
+          },
+          {
+            "id": 5,
+            "title": "Persist Mode State in localStorage for Session Continuity",
+            "description": "Ensure the selected mode is saved in localStorage and restored on app reload.",
+            "dependencies": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "details": "On mode change, write the new mode to localStorage. On app initialization, read from localStorage to set the initial mode in ModeContext. Handle edge cases such as missing or invalid stored values.",
+            "status": "pending",
+            "testStrategy": "Unit test persistence logic. Reload app to verify mode is restored correctly from localStorage."
+          }
+        ]
       },
       {
         "id": 3,
@@ -185,7 +245,61 @@
           13
         ],
         "status": "pending",
-        "subtasks": []
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Optimize All App Images to WebP Format Under 100KB",
+            "description": "Convert and compress all images in the app to WebP format, ensuring each is under 100KB without significant quality loss.",
+            "dependencies": [],
+            "details": "Audit all image assets, use tools like ImageMagick or Squoosh to convert to WebP, and automate compression in the build process. Replace image references in code and verify visual quality on various devices.",
+            "status": "pending",
+            "testStrategy": "Automated and manual checks: verify all images load, are under 100KB, and display correctly on multiple devices and screen sizes."
+          },
+          {
+            "id": 2,
+            "title": "Reduce JavaScript Bundle Size and Minimize Dependencies",
+            "description": "Analyze and minimize the app's JavaScript bundle size to improve load times and meet performance targets.",
+            "dependencies": [],
+            "details": "Use tools like Webpack Bundle Analyzer to identify large modules. Remove unused code, enable tree-shaking, and replace heavy libraries with lighter alternatives. Set a bundle size budget (<500KB gzipped).",
+            "status": "pending",
+            "testStrategy": "Run build process and confirm bundle size is within target. Use Lighthouse and manual inspection to verify no broken functionality."
+          },
+          {
+            "id": 3,
+            "title": "Improve Page Load Speed to Achieve <2s on Low-End Devices",
+            "description": "Implement optimizations to ensure the app loads in under 2 seconds, especially on low-end devices and slow networks.",
+            "dependencies": [
+              1,
+              2
+            ],
+            "details": "Enable code splitting, lazy load non-critical resources, prioritize critical rendering path, and implement caching strategies. Test on real low-end devices and throttled network conditions.",
+            "status": "pending",
+            "testStrategy": "Measure load times using Lighthouse and Chrome DevTools on low-end devices and 3G/4G networks. Confirm <2s load time."
+          },
+          {
+            "id": 4,
+            "title": "Enhance Accessibility: ARIA Labels, Color Contrast, and Large Buttons",
+            "description": "Ensure the app is accessible for all users, including children, by improving ARIA labeling, color contrast, and touch target sizes.",
+            "dependencies": [],
+            "details": "Audit UI for missing ARIA attributes, insufficient color contrast, and small buttons. Update components to meet WCAG 2.1 AA standards: add ARIA labels, adjust color schemes, and increase button sizes to at least 48x48dp.",
+            "status": "pending",
+            "testStrategy": "Run automated accessibility tests (axe, Lighthouse). Manually verify with screen readers and color contrast tools. Test usability with children if possible."
+          },
+          {
+            "id": 5,
+            "title": "Conduct Lighthouse Audits and Remediate All Performance and Accessibility Issues",
+            "description": "Run comprehensive Lighthouse audits and address all identified performance and accessibility issues to achieve a 90+ score.",
+            "dependencies": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "details": "Perform Lighthouse audits on all major app flows. Document and fix all flagged issues, retesting after each remediation. Repeat until performance and accessibility scores are consistently above 90.",
+            "status": "pending",
+            "testStrategy": "Run Lighthouse in CI and manually on real devices. Confirm all categories (Performance, Accessibility) score 90+ and no critical issues remain."
+          }
+        ]
       },
       {
         "id": 15,
@@ -206,12 +320,306 @@
           14
         ],
         "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Design and Implement Parental Dashboard UI",
+            "description": "Create a user interface for parents to monitor child progress, access controls, and view key metrics.",
+            "dependencies": [],
+            "details": "Apply dashboard UX best practices: prioritize clarity, group related elements, use simple labels, and ensure responsive design. Incorporate large text, clear navigation, and age-appropriate visuals for parent-child use. Include sections for progress tracking, mode switching, and QR linking.",
+            "status": "pending",
+            "testStrategy": "Conduct usability testing with parents. Verify layout, navigation, and accessibility. E2E test dashboard features."
+          },
+          {
+            "id": 2,
+            "title": "Implement Weekly Report Generation System",
+            "description": "Develop backend and frontend logic to generate and deliver weekly progress reports to parents.",
+            "dependencies": [
+              1
+            ],
+            "details": "Set up scheduled tasks to compile child activity data and format it into readable reports. Integrate report viewing into the dashboard UI. Ensure reports highlight key achievements and areas for improvement.",
+            "status": "pending",
+            "testStrategy": "Unit test report generation logic. E2E test report delivery and display in dashboard."
+          },
+          {
+            "id": 3,
+            "title": "Develop QR Code Linking for Parent-Child Accounts",
+            "description": "Enable secure linking of parent and child accounts using QR codes for easy onboarding and management.",
+            "dependencies": [
+              1
+            ],
+            "details": "Implement QR code generation and scanning functionality. Ensure secure association of accounts and handle edge cases (e.g., duplicate scans, invalid codes). Integrate linking flow into dashboard UI.",
+            "status": "pending",
+            "testStrategy": "Unit test QR code generation and validation. E2E test linking flow between parent and child accounts."
+          },
+          {
+            "id": 4,
+            "title": "Integrate Mode Switching Controls for Parents",
+            "description": "Allow parents to switch between general and kids modes within the dashboard, updating UI and access accordingly.",
+            "dependencies": [
+              1
+            ],
+            "details": "Add mode toggle controls to the dashboard. Connect with existing ModeContext and routing logic. Ensure UI/UX and content update dynamically based on selected mode.",
+            "status": "pending",
+            "testStrategy": "Unit test mode switching logic. E2E test mode toggle and verify correct UI/content updates."
+          },
+          {
+            "id": 5,
+            "title": "Execute Playwright Test Suite for Dashboard Features",
+            "description": "Run automated Playwright tests to validate dashboard functionality, including UI, reports, QR linking, and mode switching.",
+            "dependencies": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "details": "Develop and maintain Playwright test scripts covering all dashboard features. Schedule regular test runs and review results for regressions or failures.",
+            "status": "pending",
+            "testStrategy": "Automated Playwright E2E tests for all dashboard flows. Review test coverage and address failures."
+          },
+          {
+            "id": 6,
+            "title": "Perform Sentry Validation and Launch Checklist",
+            "description": "Validate error tracking and monitoring with Sentry, and complete final launch readiness checks for the parental dashboard.",
+            "dependencies": [
+              5
+            ],
+            "details": "Verify Sentry integration captures dashboard errors and performance issues. Review launch checklist: accessibility, privacy, responsiveness, and parental controls. Address any outstanding issues before beta launch.",
+            "status": "pending",
+            "testStrategy": "Simulate error scenarios and confirm Sentry captures them. Review launch checklist and validate all criteria are met."
+          }
+        ]
+      },
+      {
+        "id": 16,
+        "title": "Project Environment and Design System Setup",
+        "description": "Establish the foundational project structure, integrate the Figma design system, and configure all required development tools and UI libraries.",
+        "details": "1. Backup existing frontend/src files and reorganize directory structure as per PRD.\n2. Import all Figma assets and organize them in the project.\n3. Integrate globals 2.css for design tokens, ensuring TailwindCSS config uses CSS variables for color, typography, and responsive breakpoints.\n4. Install and configure shadcn/ui via CLI, ensuring all 50+ components are available in components/ui.\n5. Set up React 19 + TypeScript, Vite, ESLint, Prettier, and verify development server runs.\n6. Configure font stack to use system fonts as default.\n7. Prepare for desktop app packaging by initializing Electron or Tauri (choose Electron by default for ecosystem maturity), and set up basic build scripts.",
+        "testStrategy": "Verify project builds and runs locally. Check that globals.css is loaded and design tokens apply. Confirm shadcn/ui components render. Ensure directory structure matches PRD. Run lint and type checks. Confirm Electron/Tauri app launches in dev mode.",
+        "priority": "high",
+        "dependencies": [],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 17,
+        "title": "Routing, State Management, and Context Implementation",
+        "description": "Implement application routing, layout wrappers, and core state management contexts for authentication and mode switching.",
+        "details": "1. Set up React Router v7 with routes for all 8 pages (Welcome, Login, SignUp, AdditionalInfo, Home, Growth, Store, Profile).\n2. Implement layout wrappers for consistent header/footer and responsive navigation.\n3. Create ModeContext (for normal/kids mode) and AuthContext (for authentication state), persisting state to localStorage.\n4. Provide hooks (useMode, useAuth) for context access.\n5. Ensure context providers wrap the app in App.tsx.\n6. Add Zustand for auxiliary state management if needed.",
+        "testStrategy": "Write unit tests for ModeContext and AuthContext (Vitest). Test route navigation and context value changes. Validate localStorage persistence. Confirm mode toggle and authentication state update UI as expected.",
+        "priority": "high",
+        "dependencies": [
+          16
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Set Up React Router v7 with All Application Routes",
+            "description": "Install and configure React Router v7, defining routes for Welcome, Login, SignUp, AdditionalInfo, Home, Growth, Store, and Profile pages.",
+            "dependencies": [],
+            "details": "Install react-router and set up BrowserRouter in the root file. Define all 8 routes in App.tsx, ensuring each page component is correctly mapped. Use nested routes if needed for layout or protected routes.",
+            "status": "pending",
+            "testStrategy": "Write unit and integration tests to verify navigation between all routes. Confirm each route renders the correct component."
+          },
+          {
+            "id": 2,
+            "title": "Implement Layout Wrappers for Header, Footer, and Navigation",
+            "description": "Create reusable layout components to provide a consistent header, footer, and responsive navigation across all pages.",
+            "dependencies": [
+              1
+            ],
+            "details": "Develop Layout components (e.g., MainLayout) that include header, footer, and navigation. Use React Router's Outlet for nested routing. Ensure responsive design for mobile and desktop.",
+            "status": "pending",
+            "testStrategy": "Snapshot and visual regression tests for layout consistency. Manually verify header/footer/navigation appear on all pages."
+          },
+          {
+            "id": 3,
+            "title": "Implement ModeContext for Normal/Kids Mode with Persistence",
+            "description": "Create a React context to manage normal/kids mode state, persisting the mode to localStorage.",
+            "dependencies": [
+              2
+            ],
+            "details": "Define ModeContext and provider. Implement logic to toggle modes and persist the current mode to localStorage. Ensure mode is restored on app load.",
+            "status": "pending",
+            "testStrategy": "Unit test context logic and persistence. Simulate mode switching and reload to verify localStorage restoration."
+          },
+          {
+            "id": 4,
+            "title": "Implement AuthContext for Authentication State with Persistence",
+            "description": "Create a React context to manage authentication state, persisting user info to localStorage.",
+            "dependencies": [
+              2
+            ],
+            "details": "Define AuthContext and provider. Implement login/logout logic and persist authentication state to localStorage. Restore auth state on app load.",
+            "status": "pending",
+            "testStrategy": "Unit test context logic and persistence. Simulate login/logout and reload to verify localStorage restoration."
+          },
+          {
+            "id": 5,
+            "title": "Provide Custom Hooks for Mode and Auth Context Access",
+            "description": "Develop useMode and useAuth hooks to simplify access to ModeContext and AuthContext throughout the app.",
+            "dependencies": [
+              3,
+              4
+            ],
+            "details": "Implement useMode and useAuth hooks that expose context values and actions. Ensure hooks throw errors if used outside their providers.",
+            "status": "pending",
+            "testStrategy": "Unit test hooks for correct context access and error handling. Verify hooks update UI in consuming components."
+          },
+          {
+            "id": 6,
+            "title": "Integrate Zustand for Auxiliary State Management",
+            "description": "Set up Zustand for managing auxiliary state not covered by ModeContext or AuthContext.",
+            "dependencies": [
+              2
+            ],
+            "details": "Install Zustand and define one or more stores for non-core state (e.g., UI state, temporary data). Integrate Zustand stores where appropriate.",
+            "status": "pending",
+            "testStrategy": "Unit test Zustand stores. Verify state updates and selectors in components using the store."
+          }
+        ]
+      },
+      {
+        "id": 18,
+        "title": "Figma UI/UX Page and Component Integration",
+        "description": "Implement all Figma-designed pages and integrate 15 major custom components, ensuring full adherence to the new UI/UX and responsive design.",
+        "details": "1. For each page (WelcomePage, LoginPage, etc.), implement layout and styling per Figma, using shadcn/ui and TailwindCSS.\n2. Integrate all 15 major components (e.g., ChildHeader, TodayMealSummary, CameraModal, KakaoMap) into their respective pages.\n3. Ensure mode toggle (kids/normal) updates headers and relevant UI.\n4. Apply responsive design for mobile, tablet, and desktop using Tailwind breakpoints and CSS variables.\n5. Use Framer Motion for required animations.\n6. Implement navigation bar and layout wrappers for consistent UX.",
+        "testStrategy": "Manual and automated UI snapshot tests for each page/component. Verify all Figma elements are present and styled correctly. Test responsiveness across devices. Confirm mode switching updates UI. Run Lighthouse for accessibility and performance.",
+        "priority": "high",
+        "dependencies": [
+          17
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 19,
+        "title": "Core Feature and API Integration",
+        "description": "Implement all core business logic and backend integrations, including authentication, meal tracking, nutrition calculation, badge system, growth records, and map features.",
+        "details": "1. Integrate Google OAuth for authentication in LoginPage.\n2. Implement meal tracking: CameraModal (camera access, Clova OCR API integration, image preview), ManualInputModal (validation), meal time and mood selection, and data storage via backend API.\n3. NutritionProgress: calculate daily nutrition, compare to recommended values, and visualize with Recharts and Framer Motion.\n4. Badge/achievement system: implement logic for earning, displaying, and tracking badges and streaks.\n5. Growth records: integrate height/weight/BMI input and charting, fetch and display milestones.\n6. StorePage: integrate Kakao Map API, display store markers, implement filtering, favorites, and detail modals.\n7. Ensure all API calls use React Query for data fetching/caching.",
+        "testStrategy": "Write integration tests for API calls and business logic. Mock backend responses for unit tests. Test meal record flows, badge earning, growth chart updates, and map interactions. Validate error handling and edge cases.",
+        "priority": "high",
+        "dependencies": [
+          18
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Integrate Google OAuth Authentication in LoginPage",
+            "description": "Implement Google OAuth authentication flow in the LoginPage, enabling secure user login and session management.",
+            "dependencies": [],
+            "details": "Set up Google Developer Console project, obtain OAuth client IDs, install and configure @react-native-google-signin/google-signin, implement login UI, handle token validation with backend, and manage user sessions.",
+            "status": "pending",
+            "testStrategy": "Test login/logout flows, token validation, and session persistence. Mock backend for token verification."
+          },
+          {
+            "id": 2,
+            "title": "Develop Meal Tracking UI and Logic",
+            "description": "Build CameraModal and ManualInputModal for meal tracking, including camera access, OCR integration, manual entry, meal time/mood selection, and backend data storage.",
+            "dependencies": [
+              1
+            ],
+            "details": "Implement CameraModal with camera access and Clova OCR API integration for image-based meal input. Build ManualInputModal with validation. Add meal time and mood selection. Store meal data via backend API.",
+            "status": "pending",
+            "testStrategy": "Test camera access, OCR results, manual input validation, and API data submission. Simulate user flows for both input methods."
+          },
+          {
+            "id": 3,
+            "title": "Implement Nutrition Calculation and Visualization",
+            "description": "Calculate daily nutrition from meal data, compare to recommended values, and visualize progress using Recharts and Framer Motion.",
+            "dependencies": [
+              2
+            ],
+            "details": "Fetch meal records, compute nutritional intake, compare against user-specific recommendations, and render visualizations with Recharts and Framer Motion for smooth UI feedback.",
+            "status": "pending",
+            "testStrategy": "Unit test nutrition calculations. Verify chart rendering and animation. Test with various meal data scenarios."
+          },
+          {
+            "id": 4,
+            "title": "Build Badge and Achievement System",
+            "description": "Implement logic for earning, displaying, and tracking badges and streaks based on user activity and milestones.",
+            "dependencies": [
+              3
+            ],
+            "details": "Define badge criteria, track user progress, update badge state on relevant actions, and display earned badges and streaks in the UI.",
+            "status": "pending",
+            "testStrategy": "Simulate user actions to trigger badge earning. Test badge display and streak tracking logic."
+          },
+          {
+            "id": 5,
+            "title": "Integrate Growth Records Input and Charting",
+            "description": "Enable input of height, weight, and BMI, fetch and display growth milestones, and visualize growth data with charts.",
+            "dependencies": [
+              1
+            ],
+            "details": "Create input forms for height, weight, and BMI. Fetch growth milestones from backend. Render growth charts and milestone indicators.",
+            "status": "pending",
+            "testStrategy": "Test input validation, milestone fetching, and chart rendering. Check for correct BMI calculation."
+          },
+          {
+            "id": 6,
+            "title": "Integrate Map Feature with Kakao Map API",
+            "description": "Display store locations on a map, implement marker filtering, favorites, and detail modals using Kakao Map API.",
+            "dependencies": [
+              1
+            ],
+            "details": "Set up Kakao Map API, fetch and display store markers, implement filtering and favorites, and build modals for store details.",
+            "status": "pending",
+            "testStrategy": "Test map rendering, marker interactions, filtering, and modal display. Verify API data accuracy."
+          },
+          {
+            "id": 7,
+            "title": "Standardize API Data Fetching and Caching with React Query",
+            "description": "Ensure all backend API calls use React Query for data fetching, caching, and state management.",
+            "dependencies": [
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "details": "Refactor API calls in all features to use React Query hooks. Configure caching, refetching, and error handling strategies.",
+            "status": "pending",
+            "testStrategy": "Test data fetching, cache updates, and refetch logic. Simulate offline/online transitions."
+          },
+          {
+            "id": 8,
+            "title": "Implement Error Handling and Edge Case Validation",
+            "description": "Add robust error handling and validation for all user inputs, API failures, and edge cases across core features.",
+            "dependencies": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "details": "Implement input validation, display user-friendly error messages, handle API/network errors, and cover edge cases in all flows.",
+            "status": "pending",
+            "testStrategy": "Write tests for invalid inputs, API failures, and edge scenarios. Verify error messages and fallback behaviors."
+          }
+        ]
+      },
+      {
+        "id": 20,
+        "title": "Testing, Optimization, and Desktop Packaging",
+        "description": "Conduct comprehensive testing (unit, E2E, integration, performance), optimize for performance, and package the app for desktop platforms with auto-update and deployment.",
+        "details": "1. Write unit tests for all major components, contexts, and utilities using Vitest; target 80%+ coverage.\n2. Implement E2E tests for all critical flows (auth, meal tracking, mode switching, navigation) using Playwright.\n3. Run integration tests for API and state management.\n4. Optimize performance: code splitting, image optimization (WebP, <100KB), bundle size (<500KB gzipped), lazy loading.\n5. Run Lighthouse and address issues to achieve 90+ score.\n6. Finalize Electron/Tauri setup: configure main/renderer processes, IPC, system tray, and build scripts for Windows, macOS, Linux.\n7. Implement auto-update logic and prepare deployment scripts and documentation.",
+        "testStrategy": "Run all test suites and ensure coverage thresholds. Validate E2E flows on all platforms. Use Lighthouse for performance and accessibility. Test desktop builds and auto-update on each OS. Review deployment documentation.",
+        "priority": "high",
+        "dependencies": [
+          19
+        ],
+        "status": "pending",
         "subtasks": []
       }
     ],
     "metadata": {
       "created": "2025-10-30T15:23:11.264Z",
-      "updated": "2025-10-30T15:23:11.264Z",
+      "updated": "2025-10-30T17:19:26.557Z",
       "description": "Tasks for master context"
     }
   }

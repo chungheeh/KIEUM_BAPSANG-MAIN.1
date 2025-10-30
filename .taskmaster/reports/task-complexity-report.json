@@ -1,0 +1,173 @@
+{
+	"meta": {
+		"generatedAt": "2025-10-30T17:20:45.508Z",
+		"tasksAnalyzed": 20,
+		"totalTasks": 20,
+		"analysisCount": 20,
+		"thresholdScore": 5,
+		"projectName": "Taskmaster",
+		"usedResearch": false
+	},
+	"complexityAnalysis": [
+		{
+			"taskId": 1,
+			"taskTitle": "Analyze Existing Codebase with Context7",
+			"complexityScore": 6,
+			"recommendedSubtasks": 4,
+			"expansionPrompt": "Break down the codebase analysis into: (1) mapping components, (2) state management review, (3) API usage documentation, (4) identification of integration points for 키즈 모드.",
+			"reasoning": "This task requires a deep understanding of the existing architecture and the ability to use Context7 effectively for documentation retrieval. While Context7 streamlines access to up-to-date code docs[2][3][4], the analysis still demands manual mapping, documentation, and cross-referencing with PRD requirements. The technical challenge is moderate, but the breadth of the codebase and the need for precise identification of integration points increases complexity."
+		},
+		{
+			"taskId": 2,
+			"taskTitle": "Implement Mode Switching System (General ↔ Kids)",
+			"complexityScore": 7,
+			"recommendedSubtasks": 5,
+			"expansionPrompt": "Expand into: (1) ModeContext implementation, (2) settings page toggle UI, (3) UI/UX and language update logic, (4) routing updates on mode change, (5) persistence in localStorage.",
+			"reasoning": "Implementing a robust mode switching system involves context management, UI/UX adaptation, language switching, and persistent state. Each aspect requires careful coordination and testing, especially to avoid regressions and ensure seamless user experience. Dependencies on codebase analysis add to the complexity."
+		},
+		{
+			"taskId": 3,
+			"taskTitle": "Set Up Sentry Monitoring",
+			"complexityScore": 4,
+			"recommendedSubtasks": 3,
+			"expansionPrompt": "Divide into: (1) Sentry SDK installation/configuration, (2) error boundary integration, (3) performance/user action tracking setup.",
+			"reasoning": "Sentry integration is a well-documented, standard process with moderate technical effort. The main challenge is ensuring coverage of key components and configuring relevant alerts, but the implementation is straightforward with minimal dependencies."
+		},
+		{
+			"taskId": 7,
+			"taskTitle": "Integrate Existing API for Meal Logging and Nutrition Calculation",
+			"complexityScore": 6,
+			"recommendedSubtasks": 4,
+			"expansionPrompt": "Split into: (1) meal data submission logic, (2) nutrition breakdown retrieval, (3) handling new fields (User.mode, User.kidsProfile), (4) error handling and feedback.",
+			"reasoning": "API integration is a common frontend task, but handling new fields and ensuring graceful error management adds complexity. Testing integration with mock responses and E2E flows is essential, but the API is existing and well-defined, keeping complexity moderate."
+		},
+		{
+			"taskId": 14,
+			"taskTitle": "Optimize Performance and Accessibility",
+			"complexityScore": 7,
+			"recommendedSubtasks": 5,
+			"expansionPrompt": "Expand into: (1) image optimization, (2) bundle size reduction, (3) page load speed improvements, (4) accessibility enhancements (ARIA, contrast, large buttons), (5) Lighthouse audit and remediation.",
+			"reasoning": "Performance and accessibility optimization require cross-cutting changes, audits, and iterative improvements. Ensuring compliance with strict targets (e.g., <2s load, accessibility for children) and testing on low-end devices increases technical and testing complexity."
+		},
+		{
+			"taskId": 19,
+			"taskTitle": "Core Feature and API Integration",
+			"complexityScore": 9,
+			"recommendedSubtasks": 8,
+			"expansionPrompt": "Break down into: (1) authentication integration, (2) meal tracking UI and logic, (3) nutrition calculation and visualization, (4) badge/achievement system, (5) growth records input/charting, (6) map feature integration, (7) API data fetching/caching, (8) error handling and edge case validation.",
+			"reasoning": "This task encompasses multiple core features, each with its own technical challenges, backend integration, and business logic. The breadth and depth of required functionality, combined with the need for robust testing and error handling, make this a highly complex task."
+		},
+		{
+			"taskId": 5,
+			"taskTitle": "Implement Routing Logic for Mode-Specific Pages",
+			"complexityScore": 6,
+			"recommendedSubtasks": 4,
+			"expansionPrompt": "Divide into: (1) React Router setup for mode-specific routes, (2) dashboard redirection logic, (3) protected routes for kids features/parental controls, (4) unauthorized access handling.",
+			"reasoning": "Routing logic is a standard frontend concern, but mode-specific routing and protected routes introduce additional complexity. Ensuring correct redirection and access control, especially for parental features, requires careful implementation and thorough E2E testing."
+		},
+		{
+			"taskId": 15,
+			"taskTitle": "Implement Parental Dashboard and Launch Prep",
+			"complexityScore": 8,
+			"recommendedSubtasks": 6,
+			"expansionPrompt": "Expand into: (1) parental dashboard UI, (2) weekly report generation, (3) QR code linking, (4) mode switching for parents, (5) Playwright test suite execution, (6) Sentry validation and launch checklist.",
+			"reasoning": "Building a feature-rich dashboard for parents, integrating reporting, QR linking, and preparing for launch involves multiple technical domains and thorough validation. The number of dependencies and the need for final quality assurance increase complexity."
+		},
+		{
+			"taskId": 9,
+			"taskTitle": "Implement Badge and Animal Collection System",
+			"complexityScore": 6,
+			"recommendedSubtasks": 4,
+			"expansionPrompt": "Break down into: (1) asset design/import, (2) badge/animal unlock logic, (3) collection UI implementation, (4) achievement tracking and display.",
+			"reasoning": "Gamification features require both creative asset management and logic implementation. While not highly complex, ensuring correct unlock logic and a responsive UI for achievements adds moderate complexity."
+		},
+		{
+			"taskId": 17,
+			"taskTitle": "Routing, State Management, and Context Implementation",
+			"complexityScore": 8,
+			"recommendedSubtasks": 6,
+			"expansionPrompt": "Expand into: (1) React Router v7 setup, (2) layout wrappers for header/footer/navigation, (3) ModeContext implementation, (4) AuthContext implementation, (5) hooks for context access, (6) Zustand integration for auxiliary state.",
+			"reasoning": "Implementing routing, layout, and state management contexts is foundational and impacts all app flows. The need for persistent state, context providers, and auxiliary state management (Zustand) increases architectural complexity and testing requirements."
+		},
+		{
+			"taskId": 4,
+			"taskTitle": "Design Kids Mode Main Dashboard (빈 정원)",
+			"complexityScore": 5,
+			"recommendedSubtasks": 3,
+			"expansionPrompt": "Break down this task with a focus on design kids mode main dashboard (빈 정원).",
+			"reasoning": "Automatically added due to missing analysis in AI response."
+		},
+		{
+			"taskId": 6,
+			"taskTitle": "Develop Meal Recording UI with Camera and OCR",
+			"complexityScore": 5,
+			"recommendedSubtasks": 3,
+			"expansionPrompt": "Break down this task with a focus on develop meal recording ui with camera and ocr.",
+			"reasoning": "Automatically added due to missing analysis in AI response."
+		},
+		{
+			"taskId": 8,
+			"taskTitle": "Visualize Nutrition with Growth Garden (5 Trees)",
+			"complexityScore": 5,
+			"recommendedSubtasks": 3,
+			"expansionPrompt": "Break down this task with a focus on visualize nutrition with growth garden (5 trees).",
+			"reasoning": "Automatically added due to missing analysis in AI response."
+		},
+		{
+			"taskId": 10,
+			"taskTitle": "Develop Level and Streak System",
+			"complexityScore": 5,
+			"recommendedSubtasks": 3,
+			"expansionPrompt": "Break down this task with a focus on develop level and streak system.",
+			"reasoning": "Automatically added due to missing analysis in AI response."
+		},
+		{
+			"taskId": 11,
+			"taskTitle": "Build Height & Weight Tracking Feature (키쑥쑥 몸무게쑥쑥)",
+			"complexityScore": 5,
+			"recommendedSubtasks": 3,
+			"expansionPrompt": "Break down this task with a focus on build height & weight tracking feature (키쑥쑥 몸무게쑥쑥).",
+			"reasoning": "Automatically added due to missing analysis in AI response."
+		},
+		{
+			"taskId": 12,
+			"taskTitle": "Integrate Kakao Map for Nearby Stores",
+			"complexityScore": 5,
+			"recommendedSubtasks": 3,
+			"expansionPrompt": "Break down this task with a focus on integrate kakao map for nearby stores.",
+			"reasoning": "Automatically added due to missing analysis in AI response."
+		},
+		{
+			"taskId": 13,
+			"taskTitle": "Create Interactive Tutorial and Help System",
+			"complexityScore": 5,
+			"recommendedSubtasks": 3,
+			"expansionPrompt": "Break down this task with a focus on create interactive tutorial and help system.",
+			"reasoning": "Automatically added due to missing analysis in AI response."
+		},
+		{
+			"taskId": 16,
+			"taskTitle": "Project Environment and Design System Setup",
+			"complexityScore": 5,
+			"recommendedSubtasks": 3,
+			"expansionPrompt": "Break down this task with a focus on project environment and design system setup.",
+			"reasoning": "Automatically added due to missing analysis in AI response."
+		},
+		{
+			"taskId": 18,
+			"taskTitle": "Figma UI/UX Page and Component Integration",
+			"complexityScore": 5,
+			"recommendedSubtasks": 3,
+			"expansionPrompt": "Break down this task with a focus on figma ui/ux page and component integration.",
+			"reasoning": "Automatically added due to missing analysis in AI response."
+		},
+		{
+			"taskId": 20,
+			"taskTitle": "Testing, Optimization, and Desktop Packaging",
+			"complexityScore": 5,
+			"recommendedSubtasks": 3,
+			"expansionPrompt": "Break down this task with a focus on testing, optimization, and desktop packaging.",
+			"reasoning": "Automatically added due to missing analysis in AI response."
+		}
+	]
+}
