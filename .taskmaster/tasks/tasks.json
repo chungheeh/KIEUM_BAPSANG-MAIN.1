@@ -1,0 +1,218 @@
+{
+  "master": {
+    "tasks": [
+      {
+        "id": 1,
+        "title": "Analyze Existing Codebase with Context7",
+        "description": "Perform a thorough analysis of the current 키움밥상 app codebase using Context7 to identify integration points for 키즈 모드.",
+        "details": "Use Context7 to map out existing components, state management, and API usage. Document areas requiring modification or extension for 키즈 모드. Focus on mode switching, user profile, and nutrition tracking.",
+        "testStrategy": "Validate analysis by reviewing Context7 output and cross-checking with PRD requirements. Ensure all integration points are identified.",
+        "priority": "high",
+        "dependencies": [],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 2,
+        "title": "Implement Mode Switching System (General ↔ Kids)",
+        "description": "Develop a toggle system in the settings page to switch between 일반 and 키즈 모드, updating UI/UX and language automatically.",
+        "details": "Create a ModeContext using React Context API. Implement a toggle in settings. On mode change, update UI components, language, and routing. Store mode in localStorage for persistence.",
+        "testStrategy": "Unit test ModeContext logic. E2E test mode switching flow using Playwright. Verify UI/UX and language update correctly.",
+        "priority": "high",
+        "dependencies": [
+          1
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 3,
+        "title": "Set Up Sentry Monitoring",
+        "description": "Integrate Sentry for error tracking and performance monitoring in the frontend.",
+        "details": "Install Sentry SDK for React. Configure project DSN. Add error boundaries to key components. Track performance metrics and user actions relevant to 키즈 모드.",
+        "testStrategy": "Trigger errors and verify Sentry captures them. Check dashboard for performance data. Confirm alerts are set up.",
+        "priority": "high",
+        "dependencies": [
+          1
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 4,
+        "title": "Design Kids Mode Main Dashboard (빈 정원)",
+        "description": "Create the main dashboard for 키즈 모드, featuring an empty garden visualization as the starting point.",
+        "details": "Use Figma design files for layout. Implement with React, TypeScript, TailwindCSS. Dashboard should show 5 empty trees (SVG/Lottie) and navigation for key features.",
+        "testStrategy": "Snapshot and visual regression tests. E2E test initial dashboard load and navigation.",
+        "priority": "high",
+        "dependencies": [
+          2,
+          3
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 5,
+        "title": "Implement Routing Logic for Mode-Specific Pages",
+        "description": "Set up routing to direct users to kids or normal pages based on mode state.",
+        "details": "Use React Router. On mode switch, redirect to appropriate dashboard. Ensure protected routes for kids features and parental controls.",
+        "testStrategy": "E2E test all routing scenarios. Verify unauthorized access is blocked.",
+        "priority": "high",
+        "dependencies": [
+          2,
+          4
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 6,
+        "title": "Develop Meal Recording UI with Camera and OCR",
+        "description": "Build UI for kids to record meals by photographing nutrition labels, using NAVER CLOVA OCR for automatic recognition.",
+        "details": "Integrate camera component. Connect to CLOVA OCR API. Allow manual correction if OCR fails. UI should enable meal time selection and emoji-based mood input. Complete flow in under 30 seconds.",
+        "testStrategy": "Mock OCR responses for unit tests. E2E test full meal recording flow. Measure completion time.",
+        "priority": "high",
+        "dependencies": [
+          5
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 7,
+        "title": "Integrate Existing API for Meal Logging and Nutrition Calculation",
+        "description": "Connect frontend meal recording to existing 키움밥상 API for logging and nutrition analysis.",
+        "details": "Use provided API endpoints for meal data submission and nutrition breakdown. Add minimal new fields: User.mode, User.kidsProfile. Handle API errors gracefully.",
+        "testStrategy": "Mock API responses for integration tests. E2E test meal logging and nutrition feedback.",
+        "priority": "high",
+        "dependencies": [
+          6
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 8,
+        "title": "Visualize Nutrition with Growth Garden (5 Trees)",
+        "description": "Implement garden visualization showing 5 trees, each representing a key nutrient, growing based on meal data.",
+        "details": "Use SVG or Lottie for tree animations. Growth logic handled in frontend based on nutrition API results. Animate tree growth with Framer Motion.",
+        "testStrategy": "Unit test growth logic. E2E test tree animation after meal logging.",
+        "priority": "high",
+        "dependencies": [
+          7
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 9,
+        "title": "Implement Badge and Animal Collection System",
+        "description": "Create gamification features: badges for goals, animal unlocks for weekly achievements, and a collection UI.",
+        "details": "Design badge and animal assets. Implement logic for earning badges (10 types) and unlocking animals (5 types) based on garden progress. Build collection UI for viewing achievements.",
+        "testStrategy": "Unit test badge/animal unlock logic. E2E test earning and viewing collections.",
+        "priority": "medium",
+        "dependencies": [
+          8
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 10,
+        "title": "Develop Level and Streak System",
+        "description": "Add leveling and streak tracking to enhance engagement and reward consistent healthy eating.",
+        "details": "Implement level progression based on completed goals. Track daily/weekly streaks. Display progress in collection UI.",
+        "testStrategy": "Unit test level and streak calculations. E2E test streak retention and level up events.",
+        "priority": "medium",
+        "dependencies": [
+          9
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 11,
+        "title": "Build Height & Weight Tracking Feature (키쑥쑥 몸무게쑥쑥)",
+        "description": "Enable monthly input of height and weight, with rocket animation and positive feedback messages.",
+        "details": "Create input UI for height/weight. Trigger rocket animation (Lottie) and display encouraging message. Store data in kidsProfile.",
+        "testStrategy": "Unit test input validation. E2E test full tracking flow and animation.",
+        "priority": "medium",
+        "dependencies": [
+          8
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 12,
+        "title": "Integrate Kakao Map for Nearby Stores",
+        "description": "Add map feature showing nearby restaurants and convenience stores with large icons, supporting favorites.",
+        "details": "Use Kakao Map API. Display store markers with 🍽️ and 🏪 icons. Implement filter and favorites functionality. Simplify UI for kids.",
+        "testStrategy": "Mock map data for unit tests. E2E test store search, filtering, and favorites.",
+        "priority": "medium",
+        "dependencies": [
+          8
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 13,
+        "title": "Create Interactive Tutorial and Help System",
+        "description": "Develop onboarding tutorial and help overlays to guide kids and parents through key features.",
+        "details": "Design step-by-step interactive tutorial using Framer Motion. Add contextual help buttons and overlays. Use child-friendly language.",
+        "testStrategy": "E2E test tutorial completion and help access. UX test with target age group.",
+        "priority": "medium",
+        "dependencies": [
+          4,
+          8,
+          9,
+          11,
+          12
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 14,
+        "title": "Optimize Performance and Accessibility",
+        "description": "Ensure app meets performance targets and is accessible for all users, including children.",
+        "details": "Optimize images (WebP <100KB), minimize bundle size, and ensure page load <2s. Improve accessibility: large buttons, ARIA labels, color contrast. Use Lighthouse for audits.",
+        "testStrategy": "Run Lighthouse and accessibility audits. E2E test on low-end devices.",
+        "priority": "medium",
+        "dependencies": [
+          13
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 15,
+        "title": "Implement Parental Dashboard and Launch Prep",
+        "description": "Build parental dashboard for monitoring, weekly reports, and QR linking. Prepare for beta launch and final checks.",
+        "details": "Create dashboard UI for parents to view child progress and switch modes. Generate weekly reports. Implement QR code linking for parent-child accounts. Run Playwright suite and Sentry checks.",
+        "testStrategy": "E2E test dashboard features, QR linking, and report generation. Final Playwright and Sentry validation.",
+        "priority": "medium",
+        "dependencies": [
+          2,
+          4,
+          5,
+          7,
+          8,
+          9,
+          11,
+          13,
+          14
+        ],
+        "status": "pending",
+        "subtasks": []
+      }
+    ],
+    "metadata": {
+      "created": "2025-10-30T15:23:11.264Z",
+      "updated": "2025-10-30T15:23:11.264Z",
+      "description": "Tasks for master context"
+    }
+  }
+}

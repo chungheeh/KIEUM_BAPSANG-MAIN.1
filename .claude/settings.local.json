@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__taskmaster-ai__initialize_project",
+      "mcp__taskmaster-ai__parse_prd",
+      "mcp__taskmaster-ai__get_tasks",
+      "Bash(git init:*)",
+      "Bash(git add:*)"
+    ]
+  },
+  "enabledMcpjsonServers": [
+    "TalkToFigma",
+    "puppeteer",
+    "github",
+    "server-sequential-thinking",
+    "playwright",
+    "taskmaster-ai",
+    "magic"
+  ]
+}
