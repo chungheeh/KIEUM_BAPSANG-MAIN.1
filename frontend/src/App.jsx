@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 import { AddMealModal } from './features/meals/components/AddMealModal';
 import { ModeProvider } from './contexts/ModeContext';
+import ModeGuard from './components/ModeGuard';
 
 // 페이지 컴포넌트 import
 import { StartPage } from './pages/Start';
@@ -171,28 +172,30 @@ function App() {
       <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
         <ModeProvider>
           <BrowserRouter>
-            <Routes>
-              {/* 공통 라우트 */}
-              <Route path="/" element={<StartPage />} />
-              <Route path="/login" element={<LoginPage />} />
-              <Route path="/additional-info" element={<AdditionalInfoPage />} />
+            <ModeGuard>
+              <Routes>
+                {/* 공통 라우트 */}
+                <Route path="/" element={<StartPage />} />
+                <Route path="/login" element={<LoginPage />} />
+                <Route path="/additional-info" element={<AdditionalInfoPage />} />
 
-              {/* 일반 모드 라우트 */}
-              <Route path="/home" element={<Layout><DashboardPage /></Layout>} />
-              <Route path="/meals" element={<Layout><MealsPage /></Layout>} />
-              <Route path="/stats" element={<Layout><NutritionAnalysisPage /></Layout>} />
-              <Route path="/calendar" element={<Layout><CalendarPage /></Layout>} />
-              <Route path="/stores" element={<Layout><StoresPage /></Layout>} />
-              <Route path="/mypage" element={<Layout><MyPage /></Layout>} />
-              <Route path="/settings" element={<Layout><SettingsPage /></Layout>} />
+                {/* 일반 모드 라우트 */}
+                <Route path="/home" element={<Layout><DashboardPage /></Layout>} />
+                <Route path="/meals" element={<Layout><MealsPage /></Layout>} />
+                <Route path="/stats" element={<Layout><NutritionAnalysisPage /></Layout>} />
+                <Route path="/calendar" element={<Layout><CalendarPage /></Layout>} />
+                <Route path="/stores" element={<Layout><StoresPage /></Layout>} />
+                <Route path="/mypage" element={<Layout><MyPage /></Layout>} />
+                <Route path="/settings" element={<Layout><SettingsPage /></Layout>} />
 
-              {/* 키즈 모드 라우트 */}
-              <Route path="/kids/dashboard" element={<KidsDashboard />} />
-              {/* 추후 추가될 키즈 모드 페이지들 */}
-              {/* <Route path="/kids/meals/add" element={<KidsAddMeal />} /> */}
-              {/* <Route path="/kids/collection" element={<KidsCollection />} /> */}
-              {/* <Route path="/kids/growth" element={<KidsGrowth />} /> */}
-            </Routes>
+                {/* 키즈 모드 라우트 */}
+                <Route path="/kids/dashboard" element={<KidsDashboard />} />
+                {/* 추후 추가될 키즈 모드 페이지들 */}
+                {/* <Route path="/kids/meals/add" element={<KidsAddMeal />} /> */}
+                {/* <Route path="/kids/collection" element={<KidsCollection />} /> */}
+                {/* <Route path="/kids/growth" element={<KidsGrowth />} /> */}
+              </Routes>
+            </ModeGuard>
           </BrowserRouter>
         </ModeProvider>
       </GoogleOAuthProvider>

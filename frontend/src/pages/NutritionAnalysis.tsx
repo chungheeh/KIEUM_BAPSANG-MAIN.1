@@ -294,8 +294,8 @@ export const NutritionAnalysisPage: React.FC = () => {
                   {/* BMI 정보 텍스트 */}
                   <div className="text-center space-y-2 mb-4">
                     <div className="text-lg">
-                      신체질량지수(BMI)는 <span className="font-bold text-lg" style={{ color: bmiColor }}>{bmi}</span> 로 
-                      '<span className="font-bold" style={{ color: bmiColor }}>{bmiStatus}</span>' 입니다.
+                      신체질량지수(BMI)는 <span className="font-bold text-lg" style={{ color: bmiColor }}>{bmi}</span> 로
+                      <span className="font-bold" style={{ color: bmiColor }}>{bmiStatus}</span> 입니다.
                     </div>
                     <div className="text-sm text-gray-600">
                       평균체중은 <span className="font-bold">{averageWeight}kg</span> 입니다.

@@ -2,22 +2,11 @@ import React, { useState } from 'react';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import ModeToggle from '../components/ui/ModeToggle';
-import { useMode } from '../hooks/useMode';
-import { useNavigate } from 'react-router-dom';
 
 export const SettingsPage = () => {
   const [darkMode, setDarkMode] = useState(false);
   const [pushNotifications, setPushNotifications] = useState(true);
   const [emailNotifications, setEmailNotifications] = useState(true);
-  const { isKidsMode } = useMode();
-  const navigate = useNavigate();
-
-  // 모드 전환 시 적절한 페이지로 이동
-  React.useEffect(() => {
-    if (isKidsMode) {
-      navigate('/kids/dashboard');
-    }
-  }, [isKidsMode, navigate]);
 
   return (
     <div className="mx-auto max-w-lg p-4">

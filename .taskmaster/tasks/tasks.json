@@ -59,7 +59,7 @@
         "dependencies": [
           1
         ],
-        "status": "pending",
+        "status": "done",
         "subtasks": [
           {
             "id": 1,
@@ -67,7 +67,7 @@
             "description": "Create a ModeContext to manage and provide the current mode (General or Kids) throughout the app.",
             "dependencies": [],
             "details": "Define a ModeContext using React.createContext. Implement a provider component that holds mode state and exposes functions to toggle modes. Ensure the context value includes both the current mode and a toggle function. Wrap the app with this provider in the root component.",
-            "status": "pending",
+            "status": "done",
             "testStrategy": "Write unit tests to verify context value updates and correct propagation to consumers."
           },
           {
@@ -78,7 +78,7 @@
               1
             ],
             "details": "Design and implement a toggle UI component in the settings page. Connect the toggle to ModeContext so that toggling updates the mode state. Ensure accessibility and clear labeling for both modes.",
-            "status": "pending",
+            "status": "done",
             "testStrategy": "Test toggle interaction manually and with unit tests to confirm mode changes are triggered."
           },
           {
@@ -89,8 +89,8 @@
               1,
               2
             ],
-            "details": "Subscribe to ModeContext in relevant components. On mode change, update UI styles, layouts, and load appropriate language resources. Ensure seamless transitions and correct text for each mode.",
-            "status": "pending",
+            "details": "Subscribe to ModeContext in relevant components. On mode change, update UI styles, layouts, and load appropriate language resources. Ensure seamless transitions and correct text for each mode.\n<info added on 2025-10-30T17:53:00.883Z>\nModeContext now automatically adds or removes the 'kids-mode' or 'normal-mode' class on the body element when the mode changes, enabling CSS-based style differentiation for each mode. Since only Korean is supported, language switching logic is omitted as specified in CLAUDE.md.\n</info added on 2025-10-30T17:53:00.883Z>",
+            "status": "done",
             "testStrategy": "E2E test mode switching to verify UI and language update correctly. Check for regressions in both modes."
           },
           {
@@ -102,8 +102,8 @@
               2,
               3
             ],
-            "details": "Integrate ModeContext with React Router. On mode switch, redirect users to the appropriate dashboard or landing page. Restrict access to mode-specific routes as needed.",
-            "status": "pending",
+            "details": "Integrate ModeContext with React Router. On mode switch, redirect users to the appropriate dashboard or landing page. Restrict access to mode-specific routes as needed.\n<info added on 2025-10-30T17:53:07.515Z>\nModeGuard component implemented in components/ModeGuard.jsx to enforce mode-based route access. In Kids mode, only /kids/* routes are accessible; attempts to access general pages redirect to /kids/dashboard. In General mode, only general pages are accessible; attempts to access /kids/* routes redirect to /home. Common pages (/, /login, /additional-info) remain accessible in all modes. ModeGuard integrated into App.jsx, and redundant redirect logic removed from Settings.jsx.\n</info added on 2025-10-30T17:53:07.515Z>",
+            "status": "done",
             "testStrategy": "E2E test all routing scenarios, including redirects and protected routes for each mode."
           },
           {
@@ -117,7 +117,7 @@
               4
             ],
             "details": "On mode change, write the new mode to localStorage. On app initialization, read from localStorage to set the initial mode in ModeContext. Handle edge cases such as missing or invalid stored values.",
-            "status": "pending",
+            "status": "done",
             "testStrategy": "Unit test persistence logic. Reload app to verify mode is restored correctly from localStorage."
           }
         ]
@@ -656,7 +656,7 @@
     ],
     "metadata": {
       "created": "2025-10-30T15:23:11.264Z",
-      "updated": "2025-10-30T17:48:23.478Z",
+      "updated": "2025-10-30T17:54:46.976Z",
       "description": "Tasks for master context"
     }
   }

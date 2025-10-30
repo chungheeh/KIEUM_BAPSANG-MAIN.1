@@ -5,7 +5,19 @@
       "mcp__taskmaster-ai__parse_prd",
       "mcp__taskmaster-ai__get_tasks",
       "Bash(git init:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$(cat <<''EOF''\n[추가] 키움밥상 키즈 모드 초기 구조 구현\n\n- TaskMaster AI MCP 프로젝트 초기화 완료\n- PRD 파싱하여 15개 태스크 생성\n- 모드 전환 시스템 (ModeContext) 구현\n  - localStorage 기반 모드 상태 영속화\n  - 일반 ↔ 키즈 모드 자유 전환\n- 키즈 모드 메인 대시보드 (빈 정원) UI 구현\n  - 5가지 영양소를 나타내는 5그루 나무 시각화\n  - 통계 카드 (배지, 동물, 연속 기록, 레벨)\n- 모드 전환 토글 컴포넌트 추가\n- App.jsx 라우팅 설정 (일반/키즈 모드 분기)\n- Settings 페이지에 모드 토글 추가\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")",
+      "Read(//Users/chungheehan/Downloads/pages(1)/**)",
+      "Read(//Users/chungheehan/Downloads/**)",
+      "Bash(ls:*)",
+      "mcp__taskmaster-ai__analyze_project_complexity",
+      "mcp__taskmaster-ai__complexity_report",
+      "mcp__taskmaster-ai__expand_task",
+      "Bash(git commit -m \"$(cat <<''EOF''\n[추가] Figma UI/UX 통합 구현을 위한 TaskMaster 작업 계획 수립\n\n- 새로운 PRD 작성: Figma 디자인 시스템 통합 계획\n  - 8개 페이지 구현 (Welcome, Login, SignUp, AdditionalInfo, Home, Growth, Store, Profile)\n  - 15개 주요 컴포넌트 통합 (ChildHeader, TodayMealSummary, CameraModal 등)\n  - shadcn/ui 기반 디자인 시스템\n  - 데스크탑 앱 패키징 포함\n\n- TaskMaster로 20개 메인 태스크 생성\n  - Phase 1: 초기 환경 구축 (태스크 16-17)\n  - Phase 2: UI/UX 구현 (태스크 18)\n  - Phase 3: 내부 기능 구현 (태스크 1-12, 19)\n  - Phase 4: 테스트 (태스크 20)\n  - Phase 5: 데스크탑 앱 빌드 (태스크 20 포함)\n\n- 복잡도 분석 완료\n  - 고복잡도 태스크 5개 식별 (점수 7-9)\n  - 중복잡도 태스크 14개 (점수 5-6)\n  - 저복잡도 태스크 1개 (점수 4)\n\n- 고복잡도 태스크를 30개 서브태스크로 확장\n  - Task 2 (모드 전환): 5개 서브태스크\n  - Task 14 (성능/접근성): 5개 서브태스크\n  - Task 15 (부모 대시보드): 6개 서브태스크\n  - Task 17 (라우팅/상태관리): 6개 서브태스크\n  - Task 19 (핵심 기능 통합): 8개 서브태스크\n\n- 작업 순서 정립\n  1. 초기 환경 구축 → UI/UX 구현 → 내부 기능 구현\n  2. 테스트 → 데스크탑 앱 빌드\n  3. 의존성 체인에 따른 체계적 진행\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")",
+      "mcp__taskmaster-ai__update_task",
+      "Bash(git commit -m \"$(cat <<''EOF''\n[수정] 웹 플랫폼에 맞게 PRD 및 태스크 업데이트\n\n- PRD에서 데스크탑 앱 관련 내용 완전 제거\n  - Phase 5 (데스크탑 앱 빌드) 섹션 삭제\n  - Electron/Tauri 관련 기술 스택 제거\n  - 프로젝트 구조에서 electron/, src-tauri/ 디렉토리 제거\n  - 의존성 체인 다이어그램 단순화\n\n- 웹 플랫폼 최적화로 핵심 목표 변경\n  - \"데스크탑 앱으로 패키징\" → \"웹 플랫폼 최적화\"\n  - Phase 1에 프로덕션 빌드 스크립트 확인 추가\n  - Phase 4 완료 조건에 프로덕션 빌드 및 배포 문서 추가\n\n- TaskMaster 태스크 업데이트\n  - Task 16: Electron/Tauri 설정 → Vite 프로덕션 빌드 설정\n  - Task 20: 데스크탑 앱 빌드 → 웹 배포 준비 (Vercel/Netlify)\n  - Task 20: 자동 업데이트 설정 → CI/CD 파이프라인 설정\n\n- 리스크 섹션 업데이트\n  - \"데스크탑 앱 빌드 복잡도\" 리스크 제거\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")",
+      "Bash(npm install)",
+      "Bash(npm run lint:*)"
     ]
   },
   "enabledMcpjsonServers": [
