@@ -394,11 +394,11 @@
         "id": 16,
         "title": "Project Environment and Design System Setup",
         "description": "Establish the foundational project structure, integrate the Figma design system, and configure all required development tools and UI libraries.",
-        "details": "1. Backup existing frontend/src files and reorganize directory structure as per PRD.\n2. Import all Figma assets and organize them in the project.\n3. Integrate globals 2.css for design tokens, ensuring TailwindCSS config uses CSS variables for color, typography, and responsive breakpoints.\n4. Install and configure shadcn/ui via CLI, ensuring all 50+ components are available in components/ui.\n5. Set up React 19 + TypeScript, Vite, ESLint, Prettier, and verify development server runs.\n6. Configure font stack to use system fonts as default.\n7. Prepare for desktop app packaging by initializing Electron or Tauri (choose Electron by default for ecosystem maturity), and set up basic build scripts.",
-        "testStrategy": "Verify project builds and runs locally. Check that globals.css is loaded and design tokens apply. Confirm shadcn/ui components render. Ensure directory structure matches PRD. Run lint and type checks. Confirm Electron/Tauri app launches in dev mode.",
-        "priority": "high",
-        "dependencies": [],
         "status": "pending",
+        "dependencies": [],
+        "priority": "high",
+        "details": "1. Backup existing frontend/src files and reorganize directory structure as per PRD.\n2. Import all Figma assets and organize them in the project.\n3. Integrate globals 2.css for design tokens, ensuring TailwindCSS config uses CSS variables for color, typography, and responsive breakpoints.\n4. Install and configure shadcn/ui via CLI, ensuring all 50+ components are available in components/ui.\n5. Set up React 19 + TypeScript, Vite, ESLint, Prettier, and verify development server runs.\n6. Configure font stack to use system fonts as default.\n7. Verify production build configuration with Vite and test build output.",
+        "testStrategy": "Verify project builds and runs locally. Check that globals.css is loaded and design tokens apply. Confirm shadcn/ui components render. Ensure directory structure matches PRD. Run lint and type checks. Confirm production build output is generated and works as expected.",
         "subtasks": []
       },
       {
@@ -604,16 +604,16 @@
         ]
       },
       {
-        "id": 20,
+        "id": "20",
         "title": "Testing, Optimization, and Desktop Packaging",
-        "description": "Conduct comprehensive testing (unit, E2E, integration, performance), optimize for performance, and package the app for desktop platforms with auto-update and deployment.",
-        "details": "1. Write unit tests for all major components, contexts, and utilities using Vitest; target 80%+ coverage.\n2. Implement E2E tests for all critical flows (auth, meal tracking, mode switching, navigation) using Playwright.\n3. Run integration tests for API and state management.\n4. Optimize performance: code splitting, image optimization (WebP, <100KB), bundle size (<500KB gzipped), lazy loading.\n5. Run Lighthouse and address issues to achieve 90+ score.\n6. Finalize Electron/Tauri setup: configure main/renderer processes, IPC, system tray, and build scripts for Windows, macOS, Linux.\n7. Implement auto-update logic and prepare deployment scripts and documentation.",
-        "testStrategy": "Run all test suites and ensure coverage thresholds. Validate E2E flows on all platforms. Use Lighthouse for performance and accessibility. Test desktop builds and auto-update on each OS. Review deployment documentation.",
-        "priority": "high",
+        "description": "Conduct comprehensive testing (unit, E2E, integration, performance), optimize for performance, and package the app for web deployment with CI/CD and documentation.",
+        "status": "pending",
         "dependencies": [
           19
         ],
-        "status": "pending",
+        "priority": "high",
+        "details": "1. Write unit tests for all major components, contexts, and utilities using Vitest; target 80%+ coverage.\n2. Implement E2E tests for all critical flows (auth, meal tracking, mode switching, navigation) using Playwright.\n3. Run integration tests for API and state management.\n4. Optimize performance: code splitting, image optimization (WebP, <100KB), bundle size (<500KB gzipped), lazy loading.\n5. Run Lighthouse and address issues to achieve 90+ score.\n6. Finalize production build configuration, optimize assets, and prepare for web deployment (Vercel/Netlify).\n7. Set up CI/CD pipeline and prepare deployment documentation.",
+        "testStrategy": "Run all test suites and ensure coverage thresholds. Validate E2E flows on all supported browsers. Use Lighthouse for performance and accessibility. Test production web builds and review deployment documentation.",
         "subtasks": []
       }
     ],
