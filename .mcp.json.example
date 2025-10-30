@@ -1,0 +1,86 @@
+{
+	"mcpServers": {
+		"TalkToFigma": {
+			"type": "stdio",
+			"command": "bunx",
+			"args": [
+				"cursor-talk-to-figma-mcp@latest"
+			]
+		},
+		"puppeteer": {
+			"type": "stdio",
+			"command": "npx",
+			"args": [
+				"-y",
+				"@smithery/cli@latest",
+				"run",
+				"@smithery-ai/puppeteer",
+				"--key",
+				"YOUR_SMITHERY_KEY",
+				"--profile",
+				"YOUR_SMITHERY_PROFILE"
+			]
+		},
+		"github": {
+			"type": "stdio",
+			"command": "npx",
+			"args": [
+				"-y",
+				"@smithery/cli@latest",
+				"run",
+				"@smithery-ai/github",
+				"--key",
+				"YOUR_SMITHERY_KEY",
+				"--profile",
+				"YOUR_SMITHERY_PROFILE"
+			]
+		},
+		"server-sequential-thinking": {
+			"type": "stdio",
+			"command": "npx",
+			"args": [
+				"-y",
+				"@smithery/cli@latest",
+				"run",
+				"@smithery-ai/server-sequential-thinking",
+				"--key",
+				"YOUR_SMITHERY_KEY",
+				"--profile",
+				"YOUR_SMITHERY_PROFILE"
+			]
+		},
+		"playwright": {
+			"type": "stdio",
+			"command": "npx",
+			"args": [
+				"@playwright/mcp@latest"
+			]
+		},
+		"taskmaster-ai": {
+			"type": "stdio",
+			"command": "npx",
+			"args": [
+				"-y",
+				"--package=task-master-ai",
+				"task-master-ai"
+			],
+			"env": {
+				"ANTHROPIC_API_KEY": "YOUR_ANTHROPIC_API_KEY",
+				"PERPLEXITY_API_KEY": "YOUR_PERPLEXITY_API_KEY",
+				"MODEL": "claude-4-sonnet-20250",
+				"PERPLEXITY_MODEL": "sonar-pro"
+			}
+		},
+		"magic": {
+			"type": "stdio",
+			"command": "npx",
+			"args": [
+				"-y",
+				"@21st-dev/magic@latest"
+			],
+			"env": {
+				"API_KEY": "YOUR_MAGIC_API_KEY"
+			}
+		}
+	}
+}
